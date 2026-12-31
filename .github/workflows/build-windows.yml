@@ -1,0 +1,43 @@
+name: build-windows
+on:
+  push:
+    tags: ["v*"]        # e.g. git tag v1.0.0 && git push origin v1.0.0
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Python 3.8 (64-bit) = the exe runs on 64-bit Windows 7 / 10 / 11
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.8"
+          architecture: "x64"
+      - name: Install
+        run: python -m pip install -r requirements-win7.txt
+      - name: Self-tests
+        run: python run_tests.py
+      - name: Build single-file exe
+        run: >
+          pyinstaller --noconfirm --clean --onefile --windowed --name AkkhorSetu
+          --add-data "bijoy_tool/words_bn.txt;bijoy_tool"
+          --add-data "bijoy_tool/english_words.txt;bijoy_tool"
+          --add-data "bijoy_tool/english_big.txt;bijoy_tool"
+          --add-data "bijoy_tool/about.json;bijoy_tool"
+          main.py
+      - name: SHA-256
+        shell: pwsh
+        run: (Get-FileHash dist/AkkhorSetu.exe -Algorithm SHA256).Hash | Out-File dist/AkkhorSetu.exe.sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AkkhorSetu-windows
+          path: dist/AkkhorSetu.exe*
+      - name: Attach to the GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/AkkhorSetu.exe
+            dist/AkkhorSetu.exe.sha256.txt
