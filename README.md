@@ -1,5 +1,7 @@
 # AkkhorSetu — অক্ষরসেতু (Bijoy ⇄ Unicode Converter)
 
+**সাধারণ ব্যবহারকারী: [Releases](https://github.com/azizrahaman/akkhor-setu/releases) থেকে AkkhorSetu.exe ডাউনলোড করে চালান, ইনস্টল লাগবে না।**
+
 A free, fully **offline** desktop tool for Windows that converts Bangla text between **Bijoy (ANSI / SutonnyMJ)** and **Unicode** — typed text, single `.docx` / `.txt` files, or whole folders. No internet, no account, no cloud: documents never leave your PC.
 
 Bangladesh's courts, police stations and government offices still hold decades of documents typed in Bijoy ANSI fonts, while modern systems require Unicode. AkkhorSetu bridges the two ("অক্ষরসেতু" = "letter bridge") without damaging the parts of a document that are already correct.
