@@ -5,8 +5,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2027-01-01
+
 ### Added
-- CONTRIBUTING.md, issue templates, and this changelog.
+- Demo before/after image in both READMEs.
+- CONTRIBUTING.md and bilingual issue templates (fictional-data rule front and centre).
+- Fictional mixed-document test fixture (Bijoy + Unicode + English + table + header) with checks that untouched runs stay untouched.
+- Repository description and topics for discoverability.
+
+### Changed
+- App version is 1.1.0 (branding and installer); this release publishes the current main as v1.1.0.
 
 ## [1.0.1] - 2026-12-31
 
