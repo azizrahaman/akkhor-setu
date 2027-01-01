@@ -17,6 +17,8 @@
 
 </div>
 
+![AkkhorSetu demo: Bijoy text converted to Unicode](docs/demo-before-after.png)
+
 ---
 
 ## 🎯 Why it exists

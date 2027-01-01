@@ -66,6 +66,24 @@ def runs_of(path):
         out.append((fonts, t, sig))
     return out
 
+# --- fictional mixed document fixture (Bijoy + Unicode + English + table + header)
+_fx = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tests", "fixtures", "mixed_document.docx")
+if os.path.exists(_fx):
+    _td = tempfile.mkdtemp(); _out = os.path.join(_td, "mixed_unicode.docx")
+    convert_docx(_fx, _out, "b2u")
+    _z = zipfile.ZipFile(_out)
+    _doc = etree.fromstring(_z.read("word/document.xml"))
+    _txt = " ".join(t.text or "" for t in _doc.iter(q("t")))
+    check("fixture: Bijoy heading converted", N("বিষয়ঃ আসামী প্রেরণ প্রসঙ্গে।") in N(_txt), _txt)
+    check("fixture: Bijoy sentence converted", N("আমি বাংলায় গান গাই।") in N(_txt), _txt)
+    check("fixture: existing Unicode run untouched", "এই অংশ আগেই ইউনিকোড।" in _txt, _txt)
+    check("fixture: English run untouched", "File No. 123/2027" in _txt, _txt)
+    check("fixture: table Bijoy cell converted, English cell kept",
+          N("পুলিশ") in N(_txt) and "Police Station" in _txt, _txt)
+    _hdr = etree.fromstring(_z.read("word/header1.xml"))
+    _htxt = " ".join(t.text or "" for t in _hdr.iter(q("t")))
+    check("fixture: header converted", N("বাংলাদেশ পুলিশ") in N(_htxt), _htxt)
+
 if len(sys.argv) > 1 and os.path.exists(sys.argv[1]):
     src = sys.argv[1]; print("\n--- real document:", src)
     td = tempfile.mkdtemp(); out = os.path.join(td, "out.docx")
